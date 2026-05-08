@@ -32,7 +32,7 @@ MessageQueue::~MessageQueue() {
     {
         SCOPED_LOCK(m_queueLock);
 
-        std::list<std::unique_ptr<Message>> empty;
+        std::deque<Message> empty;
         std::swap(m_queue, empty);
     }
 
@@ -71,7 +71,7 @@ void MessageQueue::loop() {
 #endif
 
     while (true) {
-        std::unique_ptr<Message> msg;
+        std::function<void()> callback;
         {
             SCOPED_LOCK(m_queueLock);
 
@@ -82,10 +82,10 @@ void MessageQueue::loop() {
             if (!m_running && m_queue.empty()) { // quit -> complete all task -> exit loop
                 break;
             }
-            msg = std::move(m_queue.front());
+            callback = std::move(m_queue.front().m_callback);
             m_queue.pop_front();
         }
-        msg->m_callback();
+        callback();
     }
 }
 
@@ -99,7 +99,7 @@ bool MessageQueue::enqueue(Message &&msg) {
         InternalWarning("mq reach capacity:%d", m_capacity);
         return false;
     }
-    m_queue.emplace_back(msg.move());
+    m_queue.emplace_back(std::move(msg));
     m_queueNotEmptyCondition.signal();
 
     return true;
@@ -113,10 +113,6 @@ void MessageQueue::quit() {
         m_running = false;
         m_queueNotEmptyCondition.signal();
     }
-}
-
-std::unique_ptr<Message> Message::move() {
-    return std::make_unique<Message>(std::move(*this));
 }
 
 } // namespace glog

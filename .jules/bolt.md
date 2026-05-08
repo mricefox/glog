@@ -1,0 +1,3 @@
+## 2024-05-19 - Remove heap allocations in MessageQueue
+**Learning:** The `MessageQueue` implementation allocated `Message` instances via `std::unique_ptr` and stored them in a `std::list`. Both of these operations perform expensive heap allocations per-message, making the logging path slower. `std::deque<Message>` handles dynamic growing without node-by-node heap allocations and allows storing values directly, entirely avoiding the heap allocation overhead for log message queuing.
+**Action:** When creating queues or lists of objects that are short-lived or bound, prefer `std::deque` over `std::list` and value types over `std::unique_ptr` to save heap allocations and improve caching.
