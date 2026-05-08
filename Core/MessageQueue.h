@@ -8,7 +8,7 @@
 #include "ThreadLock.h"
 #include <condition_variable>
 #include <functional>
-#include <list>
+#include <deque>
 #include <mutex>
 #include <thread>
 #include <utility>
@@ -26,7 +26,7 @@ public:
     ~MessageQueue();
 
 private:
-    std::list<std::unique_ptr<Message>> m_queue;
+    std::deque<Message> m_queue;
     int m_capacity;
     pthread_t m_worker;
     ThreadLock *m_queueLock;
@@ -43,8 +43,6 @@ class Message {
 
 public:
     explicit Message(std::function<void()> callback) { m_callback = std::move(callback); }
-
-    std::unique_ptr<Message> move();
 
     Message(const Message &) = delete;
     Message &operator=(const Message &) = delete;
