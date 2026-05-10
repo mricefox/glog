@@ -12,6 +12,7 @@
 #include "ZlibCompress.h"
 #include "utilities.h"
 #include <cerrno>
+#include <cstring>
 #include <fcntl.h>
 #include <regex>
 #include <unordered_map>
@@ -59,7 +60,7 @@ void applyOnAll(const std::function<void(Glog *)> &action) {
 }
 
 void *daemonAction(void *) {
-#ifdef GLOG_ANDROID
+#if defined(GLOG_ANDROID) || defined(__linux__)
     int ret = ::pthread_setname_np(::pthread_self(), DAEMON_THREAD_NAME);
 #else
     int ret = ::pthread_setname_np(DAEMON_THREAD_NAME);
@@ -278,19 +279,13 @@ bool findLogFileOfDate(const string &rootDirectory, string &outFilename, const s
     snprintf(name, fixedLength, "%s-%d%02d%02d%s", protoName.c_str(), year, mon, day, ARCHIVE_FILE_SUFFIX);
     outFilename = string(name);
 
-    vector<string> filenames;
-    bool ret = listFilesInDir(rootDirectory, filenames);
-    if (ret) {
-        auto predicate = [outFilename](string &filename) {
-            return filename == outFilename;
-        };
-        auto logfile = std::find_if(filenames.begin(), filenames.end(), predicate);
-
-        if (logfile != filenames.end()) {
-            return true;
-        }
+    // ⚡ Bolt: Replaced O(N) directory listing with O(1) file existence check
+    string fullPath = rootDirectory;
+    if (!endsWithSplash(rootDirectory)) {
+        fullPath += "/";
     }
-    return false;
+    fullPath += outFilename;
+    return isFileExists(fullPath);
 }
 
 void Glog::doRemoveAll(bool removeReadingFiles, bool reloadCache) {

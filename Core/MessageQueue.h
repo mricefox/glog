@@ -6,6 +6,7 @@
 #define CORE__MESSAGEQUEUE_H_
 
 #include "ThreadLock.h"
+#include <atomic>
 #include <condition_variable>
 #include <functional>
 #include <list>
