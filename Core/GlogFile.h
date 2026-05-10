@@ -11,6 +11,7 @@
 #include "Glog_IO.h"
 #include "InternalLog.h"
 #include "openssl/openssl_aes.h"
+#include <atomic>
 #include <string>
 #include <sys/mman.h>
 #include <unistd.h>

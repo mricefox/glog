@@ -17,6 +17,7 @@
 #include "micro-ecc/uECC.h"
 #include "utilities.h"
 #include <cerrno>
+#include <cstring>
 
 using namespace glog::format;
 /*

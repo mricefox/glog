@@ -6,8 +6,10 @@
 #define CORE__GLOG_H_
 
 #include "GlogPredef.h"
+#include <atomic>
 #include <chrono>
 #include <list>
+#include <mutex>
 #include <regex>
 #include <string>
 #include <unordered_map>
