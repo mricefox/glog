@@ -1,3 +1,6 @@
+#include <cstring>
+#include <memory>
+#include <vector>
 //
 // Created by issac on 2021/1/20.
 //
@@ -137,9 +140,10 @@ bool mkPath(const string &str) {
     return true;
 }
 
+// Bolt ⚡: Optimization to make check faster and safe for empty strings.
+// Previous path.compare(...) led to out_of_range for path.size() < SLASH.size().
 bool endsWithSplash(const string &path) {
-    const string SLASH = "/";
-    return path.compare(path.size() - SLASH.size(), SLASH.size(), SLASH) == 0;
+    return !path.empty() && path.back() == '/';
 }
 
 string filename(const string &path) {
@@ -181,11 +185,11 @@ bool getFileCreateTime(const string &path, int64_t &epochMillis) {
         InternalWarning("%s : %s", path.c_str(), strerror(errno));
         return false;
     }
-#ifndef GLOG_ANDROID
+#if defined(GLOG_APPLE)
     epochMillis = (int64_t) st.st_birthtimespec.tv_sec * 1000 + st.st_birthtimespec.tv_nsec / 1000000;
 #else
     epochMillis = (int64_t) st.st_ctim.tv_sec * 1000 + st.st_ctim.tv_nsec / 1000000;
-#endif // GLOG_ANDROID
+#endif // GLOG_APPLE
     return true;
 }
 

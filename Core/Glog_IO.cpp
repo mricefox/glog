@@ -1,3 +1,4 @@
+#include <cstring>
 //
 //  Glog_IO.cpp
 //  core
