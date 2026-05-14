@@ -1,3 +1,4 @@
+#include <cassert>
 /*
  * Tencent is pleased to support the open source community by making
  * MMKV available.
