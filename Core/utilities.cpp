@@ -11,6 +11,7 @@
 #include <sys/stat.h>
 #include <sys/time.h>
 #include <unistd.h>
+#include <cstring>
 //#include <uuid/uuid.h>
 #include <zlib.h>
 
@@ -181,7 +182,7 @@ bool getFileCreateTime(const string &path, int64_t &epochMillis) {
         InternalWarning("%s : %s", path.c_str(), strerror(errno));
         return false;
     }
-#ifndef GLOG_ANDROID
+#if defined(GLOG_APPLE)
     epochMillis = (int64_t) st.st_birthtimespec.tv_sec * 1000 + st.st_birthtimespec.tv_nsec / 1000000;
 #else
     epochMillis = (int64_t) st.st_ctim.tv_sec * 1000 + st.st_ctim.tv_nsec / 1000000;

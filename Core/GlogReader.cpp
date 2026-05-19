@@ -11,6 +11,7 @@
 #include "ZlibCompress.h"
 #include "utilities.h"
 #include <cerrno>
+#include <cstring>
 #include <dirent.h>
 #include <fcntl.h>
 #include <sys/stat.h>
