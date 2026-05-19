@@ -10,10 +10,12 @@
 #include "utilities.h"
 #include <cerrno>
 #include <fcntl.h>
+#include <cstring>
 #include <sys/mman.h>
 #include <sys/stat.h>
 #include <unistd.h>
 #include <utility>
+#include <algorithm>
 
 namespace glog {
 
@@ -322,29 +324,37 @@ searchNeedle(const uint8_t *haystack, int64_t haystackLen, const uint8_t *needle
 }
 
 int64_t searchSyncMarkerInFile(const string &path, int fd, off_t offset, size_t size) {
-    if (size <= offset || format::SYNC_MARKER_LENGTH > size - offset) {
+    if (size <= static_cast<size_t>(offset) || format::SYNC_MARKER_LENGTH > size - static_cast<size_t>(offset)) {
         return -1;
     }
-    int64_t i = offset, j = 0;
-    while (i < size && j < format::SYNC_MARKER_LENGTH) {
-        uint8_t haystackElement;
-        if (::lseek(fd, i, SEEK_SET) < 0) {
-            InternalError("fail to lseek file [%s], %s", path.c_str(), strerror(errno));
-            return -1;
-        }
-        if (::read(fd, &haystackElement, 1) <= 0) {
+    if (::lseek(fd, offset, SEEK_SET) < 0) {
+        InternalError("fail to lseek file [%s], %s", path.c_str(), strerror(errno));
+        return -1;
+    }
+    const size_t BUFFER_SIZE = 4096;
+    uint8_t buffer[BUFFER_SIZE];
+    int64_t current_offset = offset;
+    int j = 0;
+
+    while (static_cast<size_t>(current_offset) < size) {
+        size_t bytes_to_read = std::min(BUFFER_SIZE, size - static_cast<size_t>(current_offset));
+        ssize_t bytes_read = ::read(fd, buffer, bytes_to_read);
+        if (bytes_read <= 0) {
             InternalError("fail to read file [%s], %s", path.c_str(), strerror(errno));
             return -1;
         }
-        if (j == -1 || haystackElement == format::SYNC_MARKER[j]) {
-            i++;
+
+        for (ssize_t i = 0; i < bytes_read; ++i) {
+            uint8_t haystackElement = buffer[i];
+            while (j >= 0 && haystackElement != format::SYNC_MARKER[j]) {
+                j = g_forwardPartialMatchTable[j];
+            }
             j++;
-        } else {
-            j = g_forwardPartialMatchTable[j];
+            if (j == format::SYNC_MARKER_LENGTH) {
+                return current_offset + i + 1 - format::SYNC_MARKER_LENGTH;
+            }
         }
-    }
-    if (j == format::SYNC_MARKER_LENGTH) {
-        return i - j;
+        current_offset += bytes_read;
     }
     return -1;
 }

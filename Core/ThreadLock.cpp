@@ -5,6 +5,7 @@
 #include "ThreadLock.h"
 #include "InternalLog.h"
 #include <cerrno>
+#include <cstring>
 #include <sys/time.h>
 
 namespace glog {

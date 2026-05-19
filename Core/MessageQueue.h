@@ -10,6 +10,7 @@
 #include <functional>
 #include <list>
 #include <mutex>
+#include <atomic>
 #include <thread>
 #include <utility>
 

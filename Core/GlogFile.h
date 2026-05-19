@@ -15,6 +15,7 @@
 #include <sys/mman.h>
 #include <unistd.h>
 #include <functional>
+#include <atomic>
 
 namespace glog {
 
