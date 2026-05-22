@@ -137,9 +137,9 @@ bool mkPath(const string &str) {
     return true;
 }
 
+// ⚡ Bolt: Optimize path slash check and prevent out_of_range exception
 bool endsWithSplash(const string &path) {
-    const string SLASH = "/";
-    return path.compare(path.size() - SLASH.size(), SLASH.size(), SLASH) == 0;
+    return !path.empty() && path.back() == '/';
 }
 
 string filename(const string &path) {
