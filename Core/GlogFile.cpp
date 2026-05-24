@@ -11,6 +11,7 @@
 #include <cerrno>
 #include <fcntl.h>
 #include <sys/mman.h>
+#include <cstring>
 #include <sys/stat.h>
 #include <unistd.h>
 #include <utility>
