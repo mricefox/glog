@@ -13,6 +13,9 @@
 #include <unistd.h>
 //#include <uuid/uuid.h>
 #include <zlib.h>
+#include <cstring>
+#include <memory>
+#include <cstdlib>
 
 namespace glog {
 
@@ -109,7 +112,7 @@ bool isFileExists(const std::string &path) {
 }
 
 bool mkPath(const string &str) {
-    unique_ptr<char> path{strdup(str.c_str())};
+    std::unique_ptr<char, decltype(&std::free)> path{strdup(str.c_str()), &std::free};
 
     struct stat sb = {};
     bool done = false;
@@ -181,7 +184,7 @@ bool getFileCreateTime(const string &path, int64_t &epochMillis) {
         InternalWarning("%s : %s", path.c_str(), strerror(errno));
         return false;
     }
-#ifndef GLOG_ANDROID
+#if defined(GLOG_APPLE)
     epochMillis = (int64_t) st.st_birthtimespec.tv_sec * 1000 + st.st_birthtimespec.tv_nsec / 1000000;
 #else
     epochMillis = (int64_t) st.st_ctim.tv_sec * 1000 + st.st_ctim.tv_nsec / 1000000;

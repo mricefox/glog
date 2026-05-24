@@ -9,6 +9,7 @@
 #include <memory>
 #include <thread>
 #include <utility>
+#include <cstring>
 
 namespace glog {
 
@@ -32,7 +33,7 @@ MessageQueue::~MessageQueue() {
     {
         SCOPED_LOCK(m_queueLock);
 
-        std::list<std::unique_ptr<Message>> empty;
+        std::deque<Message> empty;
         std::swap(m_queue, empty);
     }
 
@@ -40,7 +41,7 @@ MessageQueue::~MessageQueue() {
 }
 
 void *MessageQueue::workerRunnable(void *mqPtr) {
-#ifdef GLOG_ANDROID
+#if defined(GLOG_ANDROID) || defined(__linux__)
     int ret = ::pthread_setname_np(::pthread_self(), MESSAGE_QUEUE_THREAD_NAME);
 #else
     int ret = ::pthread_setname_np(MESSAGE_QUEUE_THREAD_NAME);
@@ -71,7 +72,7 @@ void MessageQueue::loop() {
 #endif
 
     while (true) {
-        std::unique_ptr<Message> msg;
+        std::function<void()> callback;
         {
             SCOPED_LOCK(m_queueLock);
 
@@ -82,10 +83,12 @@ void MessageQueue::loop() {
             if (!m_running && m_queue.empty()) { // quit -> complete all task -> exit loop
                 break;
             }
-            msg = std::move(m_queue.front());
+            callback = std::move(m_queue.front().m_callback);
             m_queue.pop_front();
         }
-        msg->m_callback();
+        if (callback) {
+            callback();
+        }
     }
 }
 
@@ -99,7 +102,7 @@ bool MessageQueue::enqueue(Message &&msg) {
         InternalWarning("mq reach capacity:%d", m_capacity);
         return false;
     }
-    m_queue.emplace_back(msg.move());
+    m_queue.emplace_back(std::move(msg));
     m_queueNotEmptyCondition.signal();
 
     return true;
@@ -113,10 +116,6 @@ void MessageQueue::quit() {
         m_running = false;
         m_queueNotEmptyCondition.signal();
     }
-}
-
-std::unique_ptr<Message> Message::move() {
-    return std::make_unique<Message>(std::move(*this));
 }
 
 } // namespace glog

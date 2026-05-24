@@ -8,7 +8,8 @@
 #include "ThreadLock.h"
 #include <condition_variable>
 #include <functional>
-#include <list>
+#include <deque>
+#include <atomic>
 #include <mutex>
 #include <thread>
 #include <utility>
@@ -26,7 +27,11 @@ public:
     ~MessageQueue();
 
 private:
-    std::list<std::unique_ptr<Message>> m_queue;
+    // ⚡ Bolt Optimization: Replaced std::list<std::unique_ptr<Message>> with std::deque<Message>
+    // 💡 What: Using deque instead of list + unique_ptr
+    // 🎯 Why: std::list incurs a dynamic allocation overhead for each node, and unique_ptr incurred another.
+    // 📊 Impact: Expected to reduce heap allocations per message by 2, improving cache locality and reducing CPU allocator overhead.
+    std::deque<Message> m_queue;
     int m_capacity;
     pthread_t m_worker;
     ThreadLock *m_queueLock;
@@ -43,8 +48,6 @@ class Message {
 
 public:
     explicit Message(std::function<void()> callback) { m_callback = std::move(callback); }
-
-    std::unique_ptr<Message> move();
 
     Message(const Message &) = delete;
     Message &operator=(const Message &) = delete;
