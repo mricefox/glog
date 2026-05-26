@@ -8,6 +8,7 @@
 #include "Compressor.h"
 #include "GlogBuffer.h"
 #include "GlogPredef.h"
+#include <atomic>
 #include "Glog_IO.h"
 #include "InternalLog.h"
 #include "openssl/openssl_aes.h"

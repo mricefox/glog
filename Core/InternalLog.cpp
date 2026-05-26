@@ -4,8 +4,11 @@
 
 #include "InternalLog.h"
 
-namespace glog {
+#include <string>
+#include <cstdio>
+#include <cstdarg>
 
+namespace glog {
 #ifdef GLOG_DEBUG
 InternalLogLevel g_currentLogLevel = InternalLogLevelDebug;
 #else

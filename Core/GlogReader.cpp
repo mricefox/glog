@@ -5,6 +5,7 @@
 #include "GlogReader.h"
 
 #include "Glog.h"
+#include <cstring>
 #include "GlogFile.h"
 #include "GlogPredef.h"
 #include "InternalLog.h"
