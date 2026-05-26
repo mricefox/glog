@@ -8,6 +8,7 @@
 #include "aes/AESCrypt.h"
 #include "micro-ecc/uECC.h"
 #include "utilities.h"
+#include <cstring>
 #include <cerrno>
 #include <fcntl.h>
 #include <sys/mman.h>
