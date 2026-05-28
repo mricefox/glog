@@ -1,0 +1,3 @@
+## 2026-05-28 - [Memory Locality & Compilation Fixes]
+**Learning:** The C++ core component fails to compile on standard Linux due to numerous missing include files (e.g. `<cstring>`, `<atomic>`, `<mutex>`, `<cassert>`) and misconfigured OS macros (e.g. `st_birthtimespec` vs `st_ctim`, and single-arg vs two-arg `pthread_setname_np`).
+**Action:** When working on the C++ core, anticipate standard library compilation issues on Linux and fix them simultaneously with feature/performance work. Memory allocation in `MessageQueue` can be optimized by using `std::deque` instead of `std::list` to enhance cache hit rates and reduce per-element heap allocations.
