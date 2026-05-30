@@ -1,3 +1,4 @@
+#include <cstring>
 //
 // Created by issac on 2021/1/25.
 //
@@ -32,7 +33,7 @@ MessageQueue::~MessageQueue() {
     {
         SCOPED_LOCK(m_queueLock);
 
-        std::list<std::unique_ptr<Message>> empty;
+        std::deque<std::unique_ptr<Message>> empty;
         std::swap(m_queue, empty);
     }
 
@@ -40,7 +41,7 @@ MessageQueue::~MessageQueue() {
 }
 
 void *MessageQueue::workerRunnable(void *mqPtr) {
-#ifdef GLOG_ANDROID
+#if defined(GLOG_ANDROID) || defined(__linux__)
     int ret = ::pthread_setname_np(::pthread_self(), MESSAGE_QUEUE_THREAD_NAME);
 #else
     int ret = ::pthread_setname_np(MESSAGE_QUEUE_THREAD_NAME);
