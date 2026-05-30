@@ -1,0 +1,3 @@
+## 2026-05-30 - Linux Build Environment Differences
+**Learning:** The standard codebase does not compile perfectly on the Linux builder due to missing standard includes (e.g. `<cstring>`, `<atomic>`) and macOS/Linux platform differences in `utilities.cpp` / `Glog.cpp`. We should only fix our own files.
+**Action:** Do not blindly 'fix' compilation errors in untouched files when the build fails, as it breaks cross-platform Apple/macOS code. Instead, only fix our own new/modified files, and if the overall build fails due to pre-existing errors in other files, test the modification by building the specific object file (e.g., `make MessageQueue.cpp.o`).
