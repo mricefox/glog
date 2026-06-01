@@ -3,6 +3,8 @@
 //
 
 #include "utilities.h"
+#include <memory>
+#include <cstring>
 #include "Glog.h"
 #include "InternalLog.h"
 #include <dirent.h>
@@ -181,11 +183,13 @@ bool getFileCreateTime(const string &path, int64_t &epochMillis) {
         InternalWarning("%s : %s", path.c_str(), strerror(errno));
         return false;
     }
-#ifndef GLOG_ANDROID
+#if defined(GLOG_APPLE)
     epochMillis = (int64_t) st.st_birthtimespec.tv_sec * 1000 + st.st_birthtimespec.tv_nsec / 1000000;
-#else
+#elif defined(__linux__) || defined(GLOG_ANDROID)
     epochMillis = (int64_t) st.st_ctim.tv_sec * 1000 + st.st_ctim.tv_nsec / 1000000;
-#endif // GLOG_ANDROID
+#else
+    epochMillis = (int64_t) st.st_mtime * 1000;
+#endif
     return true;
 }
 

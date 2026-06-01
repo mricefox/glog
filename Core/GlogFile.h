@@ -12,6 +12,7 @@
 #include "InternalLog.h"
 #include "openssl/openssl_aes.h"
 #include <string>
+#include <atomic>
 #include <sys/mman.h>
 #include <unistd.h>
 #include <functional>

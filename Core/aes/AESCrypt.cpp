@@ -2,6 +2,9 @@
  * Tencent is pleased to support the open source community by making
  * MMKV available.
  *
+
+
+
  * Copyright (C) 2018 THL A29 Limited, a Tencent company.
  * All rights reserved.
  *
@@ -24,6 +27,7 @@
 #include <cstdlib>
 #include <cstring>
 #include <ctime>
+#include <cassert>
 #include "utilities.h"
 
 using namespace openssl;
