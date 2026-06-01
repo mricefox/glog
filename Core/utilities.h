@@ -2,6 +2,7 @@
 // Created by issac on 2021/1/20.
 //
 
+#include <vector>
 #ifndef CORE__UTILITIES_H_
 #define CORE__UTILITIES_H_
 

@@ -2,6 +2,7 @@
 // Created by issac on 2021/1/28.
 //
 
+#include <cstring>
 #include "ThreadLock.h"
 #include "InternalLog.h"
 #include <cerrno>

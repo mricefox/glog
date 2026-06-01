@@ -16,6 +16,7 @@
 #include "aes/AESCrypt.h"
 #include "micro-ecc/uECC.h"
 #include "utilities.h"
+#include <cstring>
 #include <cerrno>
 
 using namespace glog::format;
