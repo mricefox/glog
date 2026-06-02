@@ -15,6 +15,7 @@
 #include <fcntl.h>
 #include <regex>
 #include <unordered_map>
+#include <cstring>
 
 using namespace std;
 
@@ -59,7 +60,7 @@ void applyOnAll(const std::function<void(Glog *)> &action) {
 }
 
 void *daemonAction(void *) {
-#ifdef GLOG_ANDROID
+#if defined(GLOG_ANDROID) || defined(__linux__)
     int ret = ::pthread_setname_np(::pthread_self(), DAEMON_THREAD_NAME);
 #else
     int ret = ::pthread_setname_np(DAEMON_THREAD_NAME);
