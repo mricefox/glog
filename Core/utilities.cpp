@@ -182,7 +182,13 @@ bool getFileCreateTime(const string &path, int64_t &epochMillis) {
         return false;
     }
 #ifndef GLOG_ANDROID
+    #if defined(__APPLE__) || defined(__MACH__)
     epochMillis = (int64_t) st.st_birthtimespec.tv_sec * 1000 + st.st_birthtimespec.tv_nsec / 1000000;
+#elif defined(__linux__) || defined(GLOG_ANDROID)
+    epochMillis = (int64_t) st.st_ctim.tv_sec * 1000 + st.st_ctim.tv_nsec / 1000000;
+#else
+    epochMillis = (int64_t) st.st_mtime * 1000;
+#endif
 #else
     epochMillis = (int64_t) st.st_ctim.tv_sec * 1000 + st.st_ctim.tv_nsec / 1000000;
 #endif // GLOG_ANDROID

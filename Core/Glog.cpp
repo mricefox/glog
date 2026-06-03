@@ -1,3 +1,4 @@
+#include <cstring>
 //
 // Created by issac on 2021/1/11.
 //
@@ -59,10 +60,10 @@ void applyOnAll(const std::function<void(Glog *)> &action) {
 }
 
 void *daemonAction(void *) {
-#ifdef GLOG_ANDROID
-    int ret = ::pthread_setname_np(::pthread_self(), DAEMON_THREAD_NAME);
-#else
+#if defined(__APPLE__) || defined(__MACH__)
     int ret = ::pthread_setname_np(DAEMON_THREAD_NAME);
+#else
+    int ret = ::pthread_setname_np(::pthread_self(), DAEMON_THREAD_NAME);
 #endif
     if (ret != 0) {
         InternalWarning("fail to set daemon thread name, %s", strerror(errno));
