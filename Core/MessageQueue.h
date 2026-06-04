@@ -7,8 +7,9 @@
 
 #include "ThreadLock.h"
 #include <condition_variable>
+#include <atomic>
 #include <functional>
-#include <list>
+#include <deque>
 #include <mutex>
 #include <thread>
 #include <utility>
@@ -26,12 +27,14 @@ public:
     ~MessageQueue();
 
 private:
-    std::list<std::unique_ptr<Message>> m_queue;
+    // Bolt Performance Optimization:
+    // Swapped std::list for std::deque to reduce per-element memory allocations and improve CPU cache locality.
+    std::deque<std::unique_ptr<Message>> m_queue;
     int m_capacity;
     pthread_t m_worker;
     ThreadLock *m_queueLock;
     ConditionVariable m_queueNotEmptyCondition;
-    std::atomic_bool m_running;
+    std::atomic<bool> m_running;
     void loop();
 
     // entrance of worker thread

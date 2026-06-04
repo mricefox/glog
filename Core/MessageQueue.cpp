@@ -5,6 +5,7 @@
 #include "MessageQueue.h"
 #include "InternalLog.h"
 #include "ScopedLock.h"
+#include <cstring>
 #include <cerrno>
 #include <memory>
 #include <thread>
@@ -32,7 +33,7 @@ MessageQueue::~MessageQueue() {
     {
         SCOPED_LOCK(m_queueLock);
 
-        std::list<std::unique_ptr<Message>> empty;
+        std::deque<std::unique_ptr<Message>> empty;
         std::swap(m_queue, empty);
     }
 
@@ -40,7 +41,7 @@ MessageQueue::~MessageQueue() {
 }
 
 void *MessageQueue::workerRunnable(void *mqPtr) {
-#ifdef GLOG_ANDROID
+#if defined(GLOG_ANDROID) || defined(__linux__)
     int ret = ::pthread_setname_np(::pthread_self(), MESSAGE_QUEUE_THREAD_NAME);
 #else
     int ret = ::pthread_setname_np(MESSAGE_QUEUE_THREAD_NAME);
@@ -56,7 +57,7 @@ void *MessageQueue::workerRunnable(void *mqPtr) {
 }
 
 void MessageQueue::loop() {
-#ifndef GLOG_ANDROID
+#if !defined(GLOG_ANDROID) && !defined(__linux__)
     pthread_t current = ::pthread_self();
     static const int nameLen = 32;
     char threadName[nameLen];
