@@ -13,6 +13,7 @@
 #include <unistd.h>
 //#include <uuid/uuid.h>
 #include <zlib.h>
+#include <cstring>
 
 namespace glog {
 
@@ -181,11 +182,13 @@ bool getFileCreateTime(const string &path, int64_t &epochMillis) {
         InternalWarning("%s : %s", path.c_str(), strerror(errno));
         return false;
     }
-#ifndef GLOG_ANDROID
+#ifdef GLOG_APPLE
     epochMillis = (int64_t) st.st_birthtimespec.tv_sec * 1000 + st.st_birthtimespec.tv_nsec / 1000000;
-#else
+#elif defined(__linux__) || defined(GLOG_ANDROID)
     epochMillis = (int64_t) st.st_ctim.tv_sec * 1000 + st.st_ctim.tv_nsec / 1000000;
-#endif // GLOG_ANDROID
+#else
+    epochMillis = (int64_t) st.st_mtime * 1000;
+#endif // GLOG_APPLE
     return true;
 }
 

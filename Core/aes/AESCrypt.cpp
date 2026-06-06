@@ -25,6 +25,7 @@
 #include <cstring>
 #include <ctime>
 #include "utilities.h"
+#include <cassert>
 
 using namespace openssl;
 
