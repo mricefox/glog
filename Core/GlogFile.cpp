@@ -10,6 +10,7 @@
 #include "utilities.h"
 #include <cerrno>
 #include <fcntl.h>
+#include <cstring>
 #include <sys/mman.h>
 #include <sys/stat.h>
 #include <unistd.h>
