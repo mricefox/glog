@@ -6,6 +6,8 @@
 #define CORE__GLOG_H_
 
 #include "GlogPredef.h"
+#include <atomic>
+#include <mutex>
 #include <chrono>
 #include <list>
 #include <regex>
@@ -28,7 +30,7 @@ class MessageQueue;
 extern size_t SYS_PAGE_SIZE;
 extern Endianness SYS_ENDIAN;
 extern unordered_map<string, Glog *> *g_instanceMap; // guide by g_instanceMutex
-extern recursive_mutex *g_instanceMutex;
+extern std::recursive_mutex *g_instanceMutex;
 extern int g_forwardPartialMatchTable[format::SYNC_MARKER_LENGTH];
 extern int g_backwardPartialMatchTable[format::SYNC_MARKER_LENGTH];
 extern pthread_t *g_daemon;
