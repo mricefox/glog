@@ -3,6 +3,9 @@
 //
 
 #include "InternalLog.h"
+#include <cstring>
+#include <cstdio>
+#include <cstdarg>
 
 namespace glog {
 
