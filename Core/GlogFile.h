@@ -7,6 +7,7 @@
 
 #include "Compressor.h"
 #include "GlogBuffer.h"
+#include <atomic>
 #include "GlogPredef.h"
 #include "Glog_IO.h"
 #include "InternalLog.h"

@@ -7,6 +7,7 @@
 #include "Glog.h"
 #include "GlogFile.h"
 #include "GlogPredef.h"
+#include <cstring>
 #include "InternalLog.h"
 #include "ZlibCompress.h"
 #include "utilities.h"

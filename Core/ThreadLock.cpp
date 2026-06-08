@@ -7,6 +7,7 @@
 #include <cerrno>
 #include <sys/time.h>
 
+#include <cstring>
 namespace glog {
 ThreadLock::ThreadLock() {
     pthread_mutexattr_t attr;

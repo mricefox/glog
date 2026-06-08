@@ -7,6 +7,8 @@
 
 #include "GlogPredef.h"
 #include <chrono>
+#include <atomic>
+#include <mutex>
 #include <list>
 #include <regex>
 #include <string>
