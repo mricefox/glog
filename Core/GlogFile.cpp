@@ -7,6 +7,7 @@
 #include "InternalLog.h"
 #include "aes/AESCrypt.h"
 #include "micro-ecc/uECC.h"
+#include <cstring>
 #include "utilities.h"
 #include <cerrno>
 #include <fcntl.h>

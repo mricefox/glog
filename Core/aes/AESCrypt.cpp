@@ -7,6 +7,7 @@
  *
  * Licensed under the BSD 3-Clause License (the "License"); you may not use
  * this file except in compliance with the License. You may obtain a copy of
+
  * the License at
  *
  *       https://opensource.org/licenses/BSD-3-Clause
@@ -21,6 +22,7 @@
 #include "AESCrypt.h"
 #include "../openssl/openssl_aes.h"
 #include <cstdint>
+#include <cassert>
 #include <cstdlib>
 #include <cstring>
 #include <ctime>
