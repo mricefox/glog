@@ -1,0 +1,44 @@
+--- Core/utilities.cpp
++++ Core/utilities.cpp
+@@ -181,9 +181,11 @@
+         return false;
+     }
+-#ifndef GLOG_ANDROID
+-    epochMillis = (int64_t) st.st_ctim.tv_sec * 1000 + st.st_ctim.tv_nsec / 1000000;
+-#else
++#if defined(GLOG_APPLE)
++    epochMillis = (int64_t) st.st_birthtimespec.tv_sec * 1000 + st.st_birthtimespec.tv_nsec / 1000000;
++#elif defined(GLOG_ANDROID) || defined(__linux__)
+     epochMillis = (int64_t) st.st_ctim.tv_sec * 1000 + st.st_ctim.tv_nsec / 1000000;
+-#endif // GLOG_ANDROID
++#else
++    epochMillis = (int64_t) st.st_mtime * 1000; // Generic fallback
++#endif
+     return true;
+ }
+--- Core/Glog.cpp
++++ Core/Glog.cpp
+@@ -60,9 +60,11 @@
+
+ void *daemonAction(void *) {
+-#ifdef GLOG_ANDROID
++#if defined(GLOG_ANDROID) || defined(__linux__)
+     int ret = ::pthread_setname_np(::pthread_self(), DAEMON_THREAD_NAME);
+ #else
+-    int ret = ::pthread_setname_np(::pthread_self(), DAEMON_THREAD_NAME);
++    int ret = ::pthread_setname_np(DAEMON_THREAD_NAME);
+ #endif
+     if (ret != 0) {
+--- Core/MessageQueue.cpp
++++ Core/MessageQueue.cpp
+@@ -43,9 +43,11 @@
+
+ void *MessageQueue::workerRunnable(void *mqPtr) {
+-#ifdef GLOG_ANDROID
++#if defined(GLOG_ANDROID) || defined(__linux__)
+     int ret = ::pthread_setname_np(::pthread_self(), MESSAGE_QUEUE_THREAD_NAME);
+ #else
+-    int ret = ::pthread_setname_np(::pthread_self(), MESSAGE_QUEUE_THREAD_NAME);
++    int ret = ::pthread_setname_np(MESSAGE_QUEUE_THREAD_NAME);
+ #endif
+     if (ret != 0) {

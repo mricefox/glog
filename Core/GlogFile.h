@@ -1,3 +1,6 @@
+#include <atomic>
+#include <string>
+#include <memory>
 //
 // Created by issac on 2021/1/11.
 //
