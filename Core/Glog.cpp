@@ -62,7 +62,7 @@ void *daemonAction(void *) {
 #ifdef GLOG_ANDROID
     int ret = ::pthread_setname_np(::pthread_self(), DAEMON_THREAD_NAME);
 #else
-    int ret = ::pthread_setname_np(DAEMON_THREAD_NAME);
+    int ret = ::pthread_setname_np(::pthread_self(), DAEMON_THREAD_NAME);
 #endif
     if (ret != 0) {
         InternalWarning("fail to set daemon thread name, %s", strerror(errno));
