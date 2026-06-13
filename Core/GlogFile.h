@@ -9,6 +9,7 @@
 #include "GlogBuffer.h"
 #include "GlogPredef.h"
 #include "Glog_IO.h"
+#include <atomic>
 #include "InternalLog.h"
 #include "openssl/openssl_aes.h"
 #include <string>

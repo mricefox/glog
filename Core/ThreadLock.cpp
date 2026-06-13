@@ -3,6 +3,7 @@
 //
 
 #include "ThreadLock.h"
+#include <cstring>
 #include "InternalLog.h"
 #include <cerrno>
 #include <sys/time.h>

@@ -6,6 +6,8 @@
 #define CORE__UTILITIES_H_
 
 #include "GlogPredef.h"
+#include <cstring>
+#include <vector>
 #include <cstdint>
 
 #ifndef likely
