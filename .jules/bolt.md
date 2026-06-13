@@ -1,0 +1,3 @@
+## 2024-05-24 - Cross-Platform Compilation Quirks
+**Learning:** Fixing compilation on Linux may easily break compilation on Apple platforms due to missing macros and differing APIs like `pthread_setname_np` and `struct stat`'s `st_birthtimespec`. Modifying a fallback `#else` branch without proper `#ifdef __APPLE__` and `#elif defined(__linux__)` guards is risky.
+**Action:** When fixing platform-dependent API errors, check what platform-specific macro branch the code normally belongs to, and properly guard the fixes using `#if defined(__APPLE__)`, `#elif defined(__linux__) || defined(GLOG_ANDROID)`, and a generic `#else`.
