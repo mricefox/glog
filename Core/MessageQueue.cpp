@@ -32,7 +32,7 @@ MessageQueue::~MessageQueue() {
     {
         SCOPED_LOCK(m_queueLock);
 
-        std::list<std::unique_ptr<Message>> empty;
+        std::deque<std::unique_ptr<Message>> empty;
         std::swap(m_queue, empty);
     }
 
