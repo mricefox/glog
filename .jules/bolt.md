@@ -1,0 +1,3 @@
+## 2024-06-25 - std::deque over std::list for Queue Performance
+**Learning:** Using `std::deque` for a queue implementation like `MessageQueue` yields better cache locality compared to `std::list`. `std::list` incurs a memory allocation for each new item and stores nodes in disjoint memory locations, leading to cache misses. `std::deque` allocates fixed-size contiguous chunks, greatly reducing overhead and improving locality.
+**Action:** Always favor `std::deque` (or `std::vector` if elements aren't removed from the front) over `std::list` for sequential containers unless there's a strict requirement for pointer/iterator stability or O(1) insertions in the middle.
