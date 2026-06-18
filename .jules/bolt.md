@@ -1,0 +1,3 @@
+## 2024-06-18 - Internal Queue Optimization using std::deque
+**Learning:** The Glog C++ core prefers contiguous or chunked containers like `std::deque` over `std::list` for internal queues (e.g., `MessageQueue`) to minimize per-element heap allocations and improve memory locality.
+**Action:** When implementing or modifying internal queues, use `std::deque` instead of `std::list` for performance optimizations, unless specific iteration or invalidation requirements necessitate otherwise.

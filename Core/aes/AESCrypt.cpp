@@ -24,6 +24,7 @@
 #include <cstdlib>
 #include <cstring>
 #include <ctime>
+#include <cassert>
 #include "utilities.h"
 
 using namespace openssl;

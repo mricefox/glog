@@ -11,10 +11,11 @@
 #include "Glog_IO.h"
 #include "InternalLog.h"
 #include "openssl/openssl_aes.h"
+#include <atomic>
+#include <functional>
 #include <string>
 #include <sys/mman.h>
 #include <unistd.h>
-#include <functional>
 
 namespace glog {
 

@@ -7,6 +7,8 @@
 
 #include "GlogPredef.h"
 #include <cstdint>
+#include <string>
+#include <vector>
 
 #ifndef likely
 #    define unlikely(x) (__builtin_expect(bool(x), 0))
