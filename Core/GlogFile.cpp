@@ -9,6 +9,7 @@
 #include "micro-ecc/uECC.h"
 #include "utilities.h"
 #include <cerrno>
+#include <cstring>
 #include <fcntl.h>
 #include <sys/mman.h>
 #include <sys/stat.h>
