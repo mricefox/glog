@@ -7,8 +7,9 @@
 
 #include "ThreadLock.h"
 #include <condition_variable>
+#include <deque>
+#include <atomic>
 #include <functional>
-#include <list>
 #include <mutex>
 #include <thread>
 #include <utility>
@@ -26,7 +27,8 @@ public:
     ~MessageQueue();
 
 private:
-    std::list<std::unique_ptr<Message>> m_queue;
+    // ⚡ Bolt: Using std::deque instead of std::list for better cache locality
+    std::deque<std::unique_ptr<Message>> m_queue;
     int m_capacity;
     pthread_t m_worker;
     ThreadLock *m_queueLock;
