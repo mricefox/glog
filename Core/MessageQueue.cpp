@@ -7,6 +7,7 @@
 #include "ScopedLock.h"
 #include <cerrno>
 #include <memory>
+#include <cstring>
 #include <thread>
 #include <utility>
 
@@ -32,7 +33,7 @@ MessageQueue::~MessageQueue() {
     {
         SCOPED_LOCK(m_queueLock);
 
-        std::list<std::unique_ptr<Message>> empty;
+        std::deque<std::unique_ptr<Message>> empty;
         std::swap(m_queue, empty);
     }
 
@@ -40,10 +41,12 @@ MessageQueue::~MessageQueue() {
 }
 
 void *MessageQueue::workerRunnable(void *mqPtr) {
-#ifdef GLOG_ANDROID
+#if defined(__linux__) || defined(GLOG_ANDROID)
     int ret = ::pthread_setname_np(::pthread_self(), MESSAGE_QUEUE_THREAD_NAME);
-#else
+#elif defined(__APPLE__)
     int ret = ::pthread_setname_np(MESSAGE_QUEUE_THREAD_NAME);
+#else
+    int ret = 0;
 #endif
     if (ret != 0) {
         InternalWarning("fail to set mq thread name, %s", strerror(errno));
