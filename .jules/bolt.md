@@ -1,0 +1,3 @@
+## 2024-05-24 - Optimizing MessageQueue via deque
+**Learning:** `std::list` was used for the internal log message queue, which incurs a heap allocation for every element and possesses poor cache locality. Replacing it with `std::deque` minimizes heap allocations and improves sequential memory access speed without changing the queue's operational semantics.
+**Action:** Always prefer contiguous memory collections (`std::vector`, `std::deque`) over node-based collections (`std::list`) for queues and buffers in performance-sensitive C++ code unless mid-collection insertion/deletion stability is strictly required.
