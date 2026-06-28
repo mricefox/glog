@@ -2,6 +2,9 @@
 // Created by issac on 2021/1/11.
 //
 
+#include <cstdarg>
+#include <cstdio>
+#include <cstring>
 #include "InternalLog.h"
 
 namespace glog {
