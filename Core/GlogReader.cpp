@@ -2,6 +2,7 @@
 // Created by issac on 2021/1/26.
 //
 
+#include <cstring>
 #include "GlogReader.h"
 
 #include "Glog.h"
