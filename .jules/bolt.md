@@ -1,0 +1,3 @@
+## 2024-06-29 - Cross-Platform API Surprises During Optimization
+**Learning:** When applying small container optimizations (like `std::list` to `std::deque`), incidental compiler fixes (like missing includes) might require platform-specific code. In this codebase, `pthread_setname_np` has different signatures across platforms (2 args on Linux/Android, 1 arg on Apple). Blindly fixing a Linux compilation error by adding `pthread_self()` broke the Apple build.
+**Action:** Always wrap platform-specific API changes in appropriate macros (`#ifdef GLOG_ANDROID`, `#elif defined(__linux__)`, `#elif defined(__APPLE__)`) when fixing incidental compilation issues during performance work to avoid breaking cross-platform compatibility.
