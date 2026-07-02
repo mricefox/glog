@@ -8,6 +8,7 @@
 #include "Glog_IO.h"
 #include "Compressor.h"
 #include "Glog.h"
+#include <cstring>
 #include "GlogFile.h"
 #include "GlogPredef.h"
 #include "GlogReader.h"
