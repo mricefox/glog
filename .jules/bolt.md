@@ -1,0 +1,3 @@
+## 2024-07-03 - MessageQueue Cache Locality Optimization
+**Learning:** In the Glog C++ core, the internal `MessageQueue` previously used `std::list` to manage its message queue. Because elements are enqueued and dequeued frequently, `std::list` triggers a significant number of small, scattered heap allocations (one for each node). This results in poor CPU cache locality and elevated memory fragmentation/allocation overhead.
+**Action:** Replace `std::list` with `std::deque` for queuing workloads to provide better memory locality, significantly fewer heap allocations (as memory is allocated in large chunks), and consistently superior throughput for enqueue/dequeue operations.
