@@ -8,10 +8,11 @@
 #include "ThreadLock.h"
 #include <condition_variable>
 #include <functional>
-#include <list>
+#include <deque>
 #include <mutex>
 #include <thread>
 #include <utility>
+#include <atomic>
 
 namespace glog {
 
@@ -26,7 +27,7 @@ public:
     ~MessageQueue();
 
 private:
-    std::list<std::unique_ptr<Message>> m_queue;
+    std::deque<std::unique_ptr<Message>> m_queue; // ⚡ Bolt: Using std::deque instead of std::list for better cache locality
     int m_capacity;
     pthread_t m_worker;
     ThreadLock *m_queueLock;

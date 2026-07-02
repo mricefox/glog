@@ -12,6 +12,9 @@
 #include <string>
 #include <unordered_map>
 #include <unordered_set>
+#include <atomic>
+#include <memory>
+#include <mutex>
 
 using namespace std;
 
