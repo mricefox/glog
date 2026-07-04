@@ -1,0 +1,3 @@
+## 2024-07-04 - C++ Header & Platform Specifics
+**Learning:** In this C++ codebase, standard headers like `<cstring>`, `<atomic>`, `<cassert>`, and `<vector>` are frequently missing from headers but implicitly included in some configurations. Also `pthread_setname_np` and `struct stat` access (like `st_birthtimespec`) are highly platform-specific and need explicit branching via `__APPLE__`, `__linux__`, and `GLOG_ANDROID` macros. The repository also prefers `std::deque` over `std::list` for internal queues to optimize cache locality.
+**Action:** Always include necessary `<cstring>`, `<atomic>` etc. manually when modifying files. Handle platform specific code with the proper macros.

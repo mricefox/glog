@@ -15,6 +15,7 @@
 #include <fcntl.h>
 #include <regex>
 #include <unordered_map>
+#include <cstring>
 
 using namespace std;
 
@@ -62,7 +63,13 @@ void *daemonAction(void *) {
 #ifdef GLOG_ANDROID
     int ret = ::pthread_setname_np(::pthread_self(), DAEMON_THREAD_NAME);
 #else
+    #if defined(__APPLE__)
     int ret = ::pthread_setname_np(DAEMON_THREAD_NAME);
+#elif defined(__linux__) || defined(GLOG_ANDROID)
+    int ret = ::pthread_setname_np(::pthread_self(), DAEMON_THREAD_NAME);
+#else
+    int ret = 0;
+#endif
 #endif
     if (ret != 0) {
         InternalWarning("fail to set daemon thread name, %s", strerror(errno));
