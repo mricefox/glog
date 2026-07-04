@@ -15,6 +15,7 @@
 #include <fcntl.h>
 #include <sys/stat.h>
 #include <utility>
+#include <cstring>
 
 namespace glog {
 GlogReader::GlogReader(string archiveFile, string protoName, const string *serverPrivateKey)

@@ -12,6 +12,8 @@
 #include <string>
 #include <unordered_map>
 #include <unordered_set>
+#include <atomic>
+#include <mutex>
 
 using namespace std;
 
@@ -28,13 +30,13 @@ class MessageQueue;
 extern size_t SYS_PAGE_SIZE;
 extern Endianness SYS_ENDIAN;
 extern unordered_map<string, Glog *> *g_instanceMap; // guide by g_instanceMutex
-extern recursive_mutex *g_instanceMutex;
+extern std::recursive_mutex *g_instanceMutex;
 extern int g_forwardPartialMatchTable[format::SYNC_MARKER_LENGTH];
 extern int g_backwardPartialMatchTable[format::SYNC_MARKER_LENGTH];
 extern pthread_t *g_daemon;
 extern ThreadLock *g_daemonPollLock;
 extern ConditionVariable *g_daemonPollCond;
-extern atomic_bool g_daemonRunning;
+extern std::atomic_bool g_daemonRunning;
 
 extern string makeCacheFilePath(const string &protoName, const string &directory);
 extern string makeArchiveFilePath(const string &protoName, const string &directory);
@@ -197,7 +199,7 @@ private:
     const string m_protoName;
     string m_rootDirectory;
     size_t m_cacheSize;
-    atomic_int32_t m_expireSeconds;
+    std::atomic_int32_t m_expireSeconds;
     const size_t m_totalArchiveSizeLimit;
     unordered_set<string> m_readingArchives; // guide by m_readingArchivesLock
     const format::GlogCompressMode m_compressMode;
@@ -207,11 +209,11 @@ private:
     Compressor *m_compressor;
     ThreadLock *m_archiveLock;
     ThreadLock *m_syncWriteLock;
-    atomic_bool m_async;
+    std::atomic_bool m_async;
     ThreadLock *m_readingArchivesLock;
-    atomic_bool m_incrementalArchive;
+    std::atomic_bool m_incrementalArchive;
     regex m_archiveNameRegex;
-    atomic_bool m_shouldTryFlushAcrossDay;
+    std::atomic_bool m_shouldTryFlushAcrossDay;
 
     bool writeSync(const GlogBuffer &log);
     bool writeAsync(const GlogBuffer &log);

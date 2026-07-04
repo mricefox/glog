@@ -15,6 +15,7 @@
 #include <sys/mman.h>
 #include <unistd.h>
 #include <functional>
+#include <atomic>
 
 namespace glog {
 
@@ -95,12 +96,12 @@ private:
     std::string m_path;
     int m_fd;
     void *m_ptr;
-    atomic_size_t m_size;
+    std::atomic_size_t m_size;
     size_t m_headerSize; // assign while calling [writeHeader, readHeader]
-    atomic_size_t m_position;
-    atomic_size_t m_totalLogNum;  // total log number
-    atomic_size_t m_totalLogSize; // total log data size in this file on disk
-    atomic_bool m_loadFileCompleted;
+    std::atomic_size_t m_position;
+    std::atomic_size_t m_totalLogNum;  // total log number
+    std::atomic_size_t m_totalLogSize; // total log data size in this file on disk
+    std::atomic_bool m_loadFileCompleted;
     Compressor *m_compressor; // should not free, glog will free it
     format::GlogCompressMode m_compressMode;
     format::GlogEncryptMode m_encryptMode;
