@@ -10,6 +10,8 @@
 #include <list>
 #include <regex>
 #include <string>
+#include <atomic>
+#include <mutex>
 #include <unordered_map>
 #include <unordered_set>
 
