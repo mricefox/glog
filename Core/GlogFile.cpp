@@ -3,6 +3,8 @@
 //
 
 #include "GlogFile.h"
+#include <cstring>
+#include <cerrno>
 #include "Glog.h"
 #include "InternalLog.h"
 #include "aes/AESCrypt.h"

@@ -3,6 +3,8 @@
 //
 
 #include "GlogReader.h"
+#include <cstring>
+#include <cerrno>
 
 #include "Glog.h"
 #include "GlogFile.h"

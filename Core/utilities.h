@@ -13,6 +13,7 @@
 #    define likely(x) (__builtin_expect(bool(x), 1))
 #endif
 
+#include <vector>
 using namespace std;
 
 namespace glog {

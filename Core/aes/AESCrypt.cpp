@@ -19,6 +19,7 @@
  */
 
 #include "AESCrypt.h"
+#include <cassert>
 #include "../openssl/openssl_aes.h"
 #include <cstdint>
 #include <cstdlib>
