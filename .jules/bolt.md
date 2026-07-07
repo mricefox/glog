@@ -1,0 +1,3 @@
+## 2024-06-25 - C++ Queue Container Optimization
+**Learning:** The Glog C++ core prefers chunked containers like `std::deque` over node-based containers like `std::list` for internal queues. `std::list` incurs a separate heap allocation for every element and scatters elements in memory, causing poor cache locality. `std::deque` allocates in chunks, improving cache hits and reducing allocation overhead while providing constant time insertions and deletions at both ends.
+**Action:** Default to `std::deque` instead of `std::list` for message queues and general FIFO buffers to optimize CPU cache performance.
